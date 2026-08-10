@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="landed_cost_report">
+
+        <t t-call="web.html_container">
+
+            <div class="page">
+
+                <style>
+
+                    body{
+                        font-family:Arial, Helvetica, sans-serif;
+                    }
+
+                    .company-header{
+                        margin-bottom:35px;
+                    }
+
+                    .company-header table{
+                        width:100%;
+                        border:none;
+                    }
+
+                    .company-header td{
+                        border:none;
+                        vertical-align:top;
+                    }
+
+                    .report-title{
+                        text-align:center;
+                        font-size:22px;
+                        font-weight:bold;
+                        margin-top:20px;
+                        margin-bottom:30px;
+                    }
+
+                    .report-info{
+                        width:100%;
+                        margin-bottom:30px;
+                        font-size:12px;
+                    }
+
+                    .report-info td{
+                        border:none;
+                        padding:0;
+                    }
+
+                    .report-table{
+                        width:100%;
+                        border-collapse:collapse;
+                        font-size:11px;
+                    }
+
+                    .report-table th{
+                        padding:8px 5px;
+                        text-align:center;
+                        font-weight:bold;
+                        border-bottom:2px solid #000;
+                    }
+
+                    .report-table td{
+                        padding:8px 5px;
+                        height:26px;
+                        border:none;
+                    }
+
+                    .text-right{
+                        text-align:right;
+                    }
+
+                    .text-center{
+                        text-align:center;
+                    }
+
+                    .total-row td{
+                        font-weight:bold;
+                        border-top:2px solid #000;
+                        padding-top:10px;
+                    }
+
+                </style>
+
+                <!-- Company Header -->
+
+                <div class="company-header">
+
+                    <table>
+
+                        <tr>
+
+                            <td style="width:90px;">
+
+                                <img
+                                    t-if="docs.company_id.logo"
+                                    t-att-src="image_data_uri(docs.company_id.logo)"
+                                    style="max-height:70px; max-width:70px;"/>
+
+                            </td>
+
+                            <td>
+
+                                <div style="font-size:17px;font-weight:bold;">
+                                    <span t-esc="docs.company_id.name"/>
+                                </div>
+
+                                <div style="font-size:11px;">
+                                    <span t-esc="docs.company_id.partner_id.contact_address"/>
+                                </div>
+
+                                <div t-if="docs.company_id.phone"
+                                     style="font-size:11px;">
+                                    Tel:
+                                    <span t-esc="docs.company_id.phone"/>
+                                </div>
+
+                                <div t-if="docs.company_id.email"
+                                     style="font-size:11px;">
+                                    Email:
+                                    <span t-esc="docs.company_id.email"/>
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+                <!-- Report Title -->
+
+                <div class="report-title">
+                    LCT REPORT
+                </div>
+
+                <!-- Date -->
+
+                <table class="report-info">
+
+                    <tr>
+
+                        <td style="width:50%;">
+
+                            <strong>Date From :</strong>
+
+                            <span t-field="docs.date_from"/>
+
+                        </td>
+
+                        <td style="width:50%; text-align:right;">
+
+                            <strong>Date To :</strong>
+
+                            <span t-field="docs.date_to"/>
+
+                        </td>
+
+                    </tr>
+
+                </table>
+
+                <!-- Report -->
+
+                <table class="report-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Vessel No.</th>
+                            <th>RR No.</th>
+                            <th>Shipment Reference</th>
+                            <th>FX Rate</th>
+                            <th>TI</th>
+                            <th>SP</th>
+                            <th>SS</th>
+                            <th>OE</th>
+                            <th>FL</th>
+                            <th>PT</th>
+                            <th>Total Cost</th>
+                            <th>Import VAT</th>
+                            <th>Local VAT</th>
+                            <th>Total Payables</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <t t-foreach="rows" t-as="row">
+
+                            <tr>
+
+                                <td><span t-esc="row['vessel_no']"/></td>
+
+                                <td><span t-esc="row['rr_no']"/></td>
+
+                                <td><span t-esc="row['shipment_reference']"/></td>
+
+                                <td class="text-right"><span t-esc="'{:,.2f}'.format(row['fx_rate'])"/></td>
+
+                                <td class="text-right"><span t-esc="'{:,.2f}'.format(row['ti'])"/></td>
+
+                                <td class="text-right"><span t-esc="'{:,.2f}'.format(row['sp'])"/></td>
+
+                                <td class="text-right"><span t-esc="'{:,.2f}'.format(row['ss'])"/></td>
+
+                                <td class="text-right"><span t-esc="'{:,.2f}'.format(row['oe'])"/></td>
+
+                                <td class="text-right"><span t-esc="'{:,.2f}'.format(row['fl'])"/></td>
+
+                                <td class="text-right"><span t-esc="'{:,.2f}'.format(row['pt'])"/></td>
+
+                                <td class="text-right"><span t-esc="'{:,.2f}'.format(row['total_cost'])"/></td>
+
+                                <td class="text-right"><span t-esc="'{:,.2f}'.format(row['import_vat'])"/></td>
+
+                                <td class="text-right"><span t-esc="'{:,.2f}'.format(row['local_vat'])"/></td>
+
+                                <td class="text-right"><span t-esc="'{:,.2f}'.format(row['total_payables'])"/></td>
+
+                            </tr>
+
+                        </t>
+
+                        <!-- Space before totals -->
+
+                        <tr>
+
+                            <td colspan="14" style="height:20px;"></td>
+
+                        </tr>
+
+                        <tr class="total-row">
+
+                            <td colspan="4" class="text-right">
+                                TOTALS
+                            </td>
+
+                            <td class="text-right"><span t-esc="'{:,.2f}'.format(totals['ti'])"/></td>
+
+                            <td class="text-right"><span t-esc="'{:,.2f}'.format(totals['sp'])"/></td>
+
+                            <td class="text-right"><span t-esc="'{:,.2f}'.format(totals['ss'])"/></td>
+
+                            <td class="text-right"><span t-esc="'{:,.2f}'.format(totals['oe'])"/></td>
+
+                            <td class="text-right"><span t-esc="'{:,.2f}'.format(totals['fl'])"/></td>
+
+                            <td class="text-right"><span t-esc="'{:,.2f}'.format(totals['pt'])"/></td>
+
+                            <td class="text-right"><span t-esc="'{:,.2f}'.format(totals['total_cost'])"/></td>
+
+                            <td class="text-right"><span t-esc="'{:,.2f}'.format(totals['import_vat'])"/></td>
+
+                            <td class="text-right"><span t-esc="'{:,.2f}'.format(totals['local_vat'])"/></td>
+
+                            <td class="text-right"><span t-esc="'{:,.2f}'.format(totals['total_payables'])"/></td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </t>
+
+    </template>
+
+</odoo>

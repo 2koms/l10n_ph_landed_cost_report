@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_landed_cost_report_wizard" model="ir.actions.act_window">
+        <field name="name">Landed Cost Report</field>
+        <field name="res_model">landed.cost.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_landed_cost_report"
+        name="Landed Cost Report"
+        parent="stock.menu_warehouse_report"
+        action="action_landed_cost_report_wizard"
+        sequence="100"/>
+
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_landed_cost_report_wizard" model="ir.ui.view">
+        <field name="name">landed.cost.report.wizard.form</field>
+        <field name="model">landed.cost.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Landed Cost Report">
+                <group>
+                    <field name="company_id"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <footer>
+                    <button name="action_print_report" type="object" string="Print Report" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
